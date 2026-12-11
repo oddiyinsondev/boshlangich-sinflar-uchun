@@ -8,11 +8,9 @@ import {
   Play,
   Sparkles,
   Trophy,
-  Volume2,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { t } from '../i18n/translations';
-import { playTone, speakText } from '../services/sound';
 import { GradeLevel, Quiz } from '../types';
 import { AlphabetExplorer } from './AlphabetExplorer';
 import { GamesHub } from './GamesHub';
@@ -118,7 +116,6 @@ export const StudentPortal: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => {
-                playTone('click', state.soundEnabled);
                 setSection(tab.id);
               }}
               className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold transition cursor-pointer ${
@@ -151,7 +148,6 @@ export const StudentPortal: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => {
-                playTone('click', state.soundEnabled);
                 setSection(tab.id);
               }}
               className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-extrabold transition cursor-pointer ${
@@ -177,7 +173,6 @@ export const StudentPortal: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <button
               onClick={() => {
-                playTone('click', state.soundEnabled);
                 setSection('alphabet');
               }}
               className="group rounded-3xl border-b-4 border-indigo-800 bg-gradient-to-br from-indigo-500 to-purple-600 p-6 text-left text-white shadow-lg hover:-translate-y-0.5 active:translate-y-0.5 transition cursor-pointer"
@@ -191,13 +186,12 @@ export const StudentPortal: React.FC = () => {
               <p className="mt-1 text-sm text-indigo-100">
                 {lang === 'ru'
                   ? 'Буквы, прописи, произношение и слова с картинками!'
-                  : '29 ta harf, bosma-yozma ko‘rinishi, so‘zlar va ovozli o‘qish!'}
+                  : '29 ta harf, bosma-yozma ko‘rinishi, talaffuzi va so‘zlar!'}
               </p>
             </button>
 
             <button
               onClick={() => {
-                playTone('click', state.soundEnabled);
                 setSection('quizzes');
               }}
               className="group rounded-3xl border-b-4 border-emerald-700 bg-gradient-to-br from-emerald-500 to-teal-600 p-6 text-left text-white shadow-lg hover:-translate-y-0.5 active:translate-y-0.5 transition cursor-pointer"
@@ -215,7 +209,6 @@ export const StudentPortal: React.FC = () => {
 
             <button
               onClick={() => {
-                playTone('click', state.soundEnabled);
                 setSection('games');
               }}
               className="group rounded-3xl border-b-4 border-orange-700 bg-gradient-to-br from-amber-500 to-orange-600 p-6 text-left text-white shadow-lg hover:-translate-y-0.5 active:translate-y-0.5 transition cursor-pointer"
@@ -252,13 +245,6 @@ export const StudentPortal: React.FC = () => {
                         <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-slate-700 ring-1 ring-slate-200">
                           {sub?.icon} {sub?.name[lang]}
                         </span>
-                        <button
-                          onClick={() => speakText(`${les.title[lang]}. ${les.content[lang]}`, lang)}
-                          className="rounded-full bg-amber-100 p-2 text-amber-700 hover:bg-amber-200 cursor-pointer"
-                          title={dict.common.listen}
-                        >
-                          <Volume2 className="h-4 w-4" />
-                        </button>
                       </div>
                       <h4 className="font-bold text-slate-900">{les.title[lang]}</h4>
                       <p className="mt-1 text-xs text-slate-600 leading-relaxed">{les.content[lang]}</p>
@@ -341,7 +327,6 @@ export const StudentPortal: React.FC = () => {
 
                   <button
                     onClick={() => {
-                      playTone('click', state.soundEnabled);
                       setActiveQuiz(quiz);
                     }}
                     className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-indigo-800 bg-indigo-600 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-indigo-700 active:border-b-0 active:translate-y-0.5 transition cursor-pointer"

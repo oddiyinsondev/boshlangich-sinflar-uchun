@@ -27,7 +27,6 @@ interface AppContextValue {
   dismissToast: (id: string) => void;
   setLanguage: (lang: Language) => void;
   setStudentIdentity: (name: string, avatar?: string, grade?: GradeLevel) => void;
-  toggleSound: () => void;
   recordQuizResult: (
     result: Omit<QuizResult, 'id' | 'completedAt' | 'telegramSent'>
   ) => Promise<QuizResult>;
@@ -97,10 +96,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     []
   );
 
-  const toggleSound = useCallback(() => {
-    setState((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }));
-  }, []);
-
   const recordQuizResult = useCallback(
     async (input: Omit<QuizResult, 'id' | 'completedAt' | 'telegramSent'>): Promise<QuizResult> => {
       const result: QuizResult = {
@@ -151,7 +146,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         dismissToast,
         setLanguage,
         setStudentIdentity,
-        toggleSound,
         recordQuizResult,
       }}
     >

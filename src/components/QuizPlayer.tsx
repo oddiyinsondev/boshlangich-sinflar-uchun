@@ -12,11 +12,9 @@ import {
   Sparkles,
   Star,
   Trophy,
-  Volume2,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { t } from '../i18n/translations';
-import { playTone, speakText } from '../services/sound';
 import { Question, Quiz, StudentAnswerRecord } from '../types';
 import { StudentNameGate } from './StudentNameGate';
 
@@ -197,7 +195,6 @@ export const QuizPlayer: React.FC<QuizPlayerProps> = ({ quiz, onExit }) => {
     const pointsEarned = isCorrect ? currentQ.points : 0;
 
     if (isCorrect) {
-      playTone('correct', state.soundEnabled);
       const nextStreak = streak + 1;
       setStreak(nextStreak);
       setBestStreak((b) => Math.max(b, nextStreak));
@@ -208,7 +205,6 @@ export const QuizPlayer: React.FC<QuizPlayerProps> = ({ quiz, onExit }) => {
         origin: { y: 0.7 },
       });
     } else {
-      playTone('wrong', state.soundEnabled);
       setStreak(0);
     }
 
@@ -249,7 +245,6 @@ export const QuizPlayer: React.FC<QuizPlayerProps> = ({ quiz, onExit }) => {
     }
 
     setFinished(true);
-    playTone('celebrate', state.soundEnabled);
     confetti({ particleCount: 110, spread: 85, origin: { y: 0.55 } });
 
     const correctCount = answers.filter((a) => a.isCorrect).length;
@@ -509,14 +504,6 @@ export const QuizPlayer: React.FC<QuizPlayerProps> = ({ quiz, onExit }) => {
               </span>
             )}
           </div>
-          <button
-            type="button"
-            onClick={() => speakText(currentQ.prompt[lang], lang)}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-amber-100 px-3.5 py-1.5 text-xs font-extrabold text-amber-800 hover:bg-amber-200 active:scale-95 cursor-pointer"
-          >
-            <Volume2 className="h-4 w-4" />
-            {dict.common.listen}
-          </button>
         </div>
 
         <div className="mb-5 flex items-center gap-3 sm:gap-4">
@@ -581,7 +568,6 @@ export const QuizPlayer: React.FC<QuizPlayerProps> = ({ quiz, onExit }) => {
                   type="button"
                   disabled={Boolean(feedback?.checked)}
                   onClick={() => {
-                    playTone('click', state.soundEnabled);
                     if (currentQ.type === 'multiple_choice') {
                       setSelectedIds((prev) =>
                         prev.includes(opt.id) ? prev.filter((x) => x !== opt.id) : [...prev, opt.id]
@@ -656,7 +642,6 @@ export const QuizPlayer: React.FC<QuizPlayerProps> = ({ quiz, onExit }) => {
                     type="button"
                     disabled={disabled}
                     onClick={() => {
-                      playTone('click', state.soundEnabled);
                       setWordOrderPicked((prev) => [...prev, word]);
                     }}
                     className={`rounded-xl border-2 border-b-4 px-4 py-2.5 text-sm font-bold transition ${

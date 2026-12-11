@@ -4,7 +4,6 @@ import { useApp } from '../context/AppContext';
 import { STUDENT_AVATARS } from '../data/seedData';
 import { t } from '../i18n/translations';
 import { GradeLevel } from '../types';
-import { playTone } from '../services/sound';
 
 interface StudentNameGateProps {
   title?: string;
@@ -33,7 +32,6 @@ export const StudentNameGate: React.FC<StudentNameGateProps> = ({
       setError(dict.studentEntry.enterNameAlert);
       return;
     }
-    playTone('correct', state.soundEnabled);
     setStudentIdentity(trimmed, avatar, grade);
     onComplete(trimmed);
   };
@@ -108,7 +106,6 @@ export const StudentNameGate: React.FC<StudentNameGateProps> = ({
                 type="button"
                 onClick={() => {
                   setAvatar(av);
-                  playTone('click', state.soundEnabled);
                 }}
                 className={`flex h-11 w-11 items-center justify-center rounded-xl text-2xl transition ${
                   avatar === av

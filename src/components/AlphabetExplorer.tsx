@@ -5,7 +5,6 @@ import {
   ArrowRight,
   CheckCircle2,
   Sparkles,
-  Volume2,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import {
@@ -13,7 +12,6 @@ import {
   RUSSIAN_ALPHABET,
   UZBEK_ALPHABET,
 } from '../data/alphabetData';
-import { playTone, speakText } from '../services/sound';
 
 type AlphaScript = 'uz' | 'ru';
 type AlphaFilter = 'all' | 'vowel' | 'consonant' | 'updated';
@@ -43,9 +41,6 @@ export const AlphabetExplorer: React.FC = () => {
 
   const handleSelectLetter = (item: AlphabetItem) => {
     setSelectedOrder(item.order);
-    playTone('click', state.soundEnabled);
-    const speakSample = `${item.pronunciation}. ${item.words[0]?.word || ''}`;
-    speakText(speakSample, script);
   };
 
   const stepLetter = (delta: number) => {
@@ -116,7 +111,6 @@ export const AlphabetExplorer: React.FC = () => {
 
           <button
             onClick={() => {
-              playTone('click', state.soundEnabled);
               setQuizMode(true);
             }}
             className="inline-flex items-center gap-1.5 rounded-xl border-b-4 border-emerald-700 bg-emerald-500 px-4 py-2 text-xs sm:text-sm font-extrabold text-white shadow-sm hover:bg-emerald-600 active:translate-y-0.5 cursor-pointer"
@@ -159,19 +153,6 @@ export const AlphabetExplorer: React.FC = () => {
               </span>
             )}
           </div>
-
-          <button
-            onClick={() =>
-              speakText(
-                `${activeLetter.pronunciation}. ${activeLetter.words.map((w) => w.word).join(', ')}`,
-                script
-              )
-            }
-            className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-4 py-2 text-xs sm:text-sm font-extrabold text-amber-800 hover:bg-amber-200 active:scale-95 cursor-pointer"
-          >
-            <Volume2 className="h-4 w-4" />
-            <span>{lang === 'ru' ? 'Озвучить' : 'Tinglash'}</span>
-          </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
@@ -225,15 +206,11 @@ export const AlphabetExplorer: React.FC = () => {
           {/* Matching Kid-Friendly Words */}
           <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {activeLetter.words.map((item) => (
-              <button
+              <div
                 key={item.word}
-                onClick={() => {
-                  playTone('correct', state.soundEnabled);
-                  speakText(item.word, script);
-                }}
-                className="group flex sm:flex-col items-center sm:justify-center gap-3 sm:gap-1.5 rounded-2xl border-2 border-b-4 border-indigo-100 bg-white p-3.5 text-left sm:text-center hover:border-indigo-400 active:translate-y-0.5 transition cursor-pointer"
+                className="group flex sm:flex-col items-center sm:justify-center gap-3 sm:gap-1.5 rounded-2xl border-2 border-b-4 border-indigo-100 bg-white p-3.5 text-left sm:text-center"
               >
-                <span className="text-3xl sm:text-4xl group-hover:scale-110 transition-transform">
+                <span className="text-3xl sm:text-4xl">
                   {item.emoji}
                 </span>
                 <div>
@@ -247,7 +224,7 @@ export const AlphabetExplorer: React.FC = () => {
                     </div>
                   )}
                 </div>
-              </button>
+              </div>
             ))}
           </div>
         </div>
@@ -371,11 +348,8 @@ const AlphabetMiniQuiz: React.FC<{
     setPickedOrder(choice.order);
     const ok = choice.order === round.target.order;
     if (ok) {
-      playTone('correct', state.soundEnabled);
       setScore((s) => s + 10);
       confetti({ particleCount: 35, spread: 60, origin: { y: 0.7 } });
-    } else {
-      playTone('wrong', state.soundEnabled);
     }
     setTimeout(() => {
       setPickedOrder(null);
@@ -403,16 +377,9 @@ const AlphabetMiniQuiz: React.FC<{
           {lang === 'ru' ? 'С какой буквы начинается слово?' : 'Bu so‘z qaysi harf bilan boshlanadi?'}
         </p>
         <div className="text-6xl mb-2 animate-float">{round.word.emoji}</div>
-        <div className="font-kid text-3xl font-bold text-slate-900 mb-1">
+        <div className="font-kid text-3xl font-bold text-slate-900 mb-5">
           _ {round.word.word.slice(1)}
         </div>
-        <button
-          onClick={() => speakText(round.word.word, script)}
-          className="mb-5 inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 cursor-pointer"
-        >
-          <Volume2 className="h-3.5 w-3.5" />
-          {lang === 'ru' ? 'Послушать слово' : 'So‘zni tinglash'}
-        </button>
 
         <div className="grid grid-cols-2 gap-3">
           {round.choices.map((ch) => {

@@ -1,11 +1,11 @@
 import React from 'react';
-import { Bell, Globe, Volume2, VolumeX, X } from 'lucide-react';
+import { Bell, Globe, X } from 'lucide-react';
 import { AppProvider, useApp } from './context/AppContext';
 import { t } from './i18n/translations';
 import { StudentPortal } from './components/StudentPortal';
 
 const MainShell: React.FC = () => {
-  const { state, setLanguage, toggleSound, toasts, dismissToast } = useApp();
+  const { state, setLanguage, toasts, dismissToast } = useApp();
   const lang = state.language;
   const dict = t(lang);
 
@@ -27,19 +27,8 @@ const MainShell: React.FC = () => {
             </div>
           </div>
 
-          {/* Sound & Language */}
+          {/* Language */}
           <div className="flex shrink-0 items-center gap-2">
-            <button
-              onClick={toggleSound}
-              className="rounded-xl bg-slate-100 p-2.5 text-slate-600 hover:bg-slate-200 cursor-pointer"
-              title={state.soundEnabled ? 'Ovoz yoniq' : 'Ovoz o‘chiq'}
-            >
-              {state.soundEnabled ? (
-                <Volume2 className="h-4 w-4 text-indigo-600" />
-              ) : (
-                <VolumeX className="h-4 w-4 text-slate-400" />
-              )}
-            </button>
             <button
               onClick={() => setLanguage(lang === 'uz' ? 'ru' : 'uz')}
               className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 px-3 py-2 text-xs font-extrabold text-indigo-700 hover:bg-indigo-100 cursor-pointer"

@@ -142,7 +142,6 @@ export interface AppState {
   activeStudentName: string;
   activeStudentAvatar: string;
   activeStudentGrade: GradeLevel;
-  soundEnabled: boolean;
   results: QuizResult[];
   telegramLogs: TelegramNotificationLog[];
 }

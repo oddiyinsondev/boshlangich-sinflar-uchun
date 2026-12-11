@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { t } from '../i18n/translations';
-import { playTone } from '../services/sound';
 import { GradeLevel } from '../types';
 import { StudentNameGate } from './StudentNameGate';
 
@@ -100,7 +99,6 @@ export const GamesHub: React.FC<{ initialGame?: GameId | null }> = ({ initialGam
 
   const handleGameComplete = async (res: GameSummary) => {
     setSummary(res);
-    playTone('celebrate', state.soundEnabled);
     confetti({ particleCount: 80, spread: 70, origin: { y: 0.65 } });
     setTelegramStatus('sending');
 
@@ -283,7 +281,6 @@ export const GamesHub: React.FC<{ initialGame?: GameId | null }> = ({ initialGam
             key={game.id}
             type="button"
             onClick={() => {
-              playTone('click', state.soundEnabled);
               setActiveGame(game.id);
               setNameReady(Boolean(state.activeStudentName));
             }}
@@ -340,11 +337,8 @@ const ChooseAnswerGame: React.FC<{ onFinish: (s: GameSummary) => void }> = ({ on
     if (picked) return;
     setPicked(optId);
     if (isCorrect) {
-      playTone('correct', state.soundEnabled);
       setScore((s) => s + q.points);
       setCorrect((c) => c + 1);
-    } else {
-      playTone('wrong', state.soundEnabled);
     }
 
     setTimeout(() => {
@@ -448,7 +442,6 @@ const MatchPairsGame: React.FC<{ onFinish: (s: GameSummary) => void }> = ({ onFi
   const handleRightClick = (rightId: string) => {
     if (!selectedLeft || matchedIds.includes(rightId)) return;
     if (selectedLeft === rightId) {
-      playTone('correct', state.soundEnabled);
       const next = [...matchedIds, rightId];
       setMatchedIds(next);
       setSelectedLeft(null);
@@ -468,7 +461,6 @@ const MatchPairsGame: React.FC<{ onFinish: (s: GameSummary) => void }> = ({ onFi
         }, 500);
       }
     } else {
-      playTone('wrong', state.soundEnabled);
       setMistakes((m) => m + 1);
       setSelectedLeft(null);
     }
@@ -524,7 +516,6 @@ const MatchPairsGame: React.FC<{ onFinish: (s: GameSummary) => void }> = ({ onFi
                 key={p.id}
                 disabled={done}
                 onClick={() => {
-                  playTone('click', state.soundEnabled);
                   setSelectedLeft(p.id);
                 }}
                 className={`w-full rounded-2xl border-2 p-4 text-center text-2xl font-extrabold transition cursor-pointer ${
@@ -605,7 +596,6 @@ const BuildWordGame: React.FC<{ onFinish: (s: GameSummary) => void }> = ({ onFin
 
   const checkWord = () => {
     if (built === current.word) {
-      playTone('correct', state.soundEnabled);
       setStatus('ok');
       const nextScore = score + 15;
       const nextCorrect = correctCount + 1;
@@ -631,7 +621,6 @@ const BuildWordGame: React.FC<{ onFinish: (s: GameSummary) => void }> = ({ onFin
         }
       }, 900);
     } else {
-      playTone('wrong', state.soundEnabled);
       setStatus('try');
       setTimeout(() => {
         setPickedIndices([]);
@@ -680,7 +669,6 @@ const BuildWordGame: React.FC<{ onFinish: (s: GameSummary) => void }> = ({ onFin
               key={lIdx}
               disabled={used}
               onClick={() => {
-                playTone('click', state.soundEnabled);
                 setPickedIndices((prev) => [...prev, lIdx]);
               }}
               className={`h-13 w-13 rounded-2xl border-2 text-xl font-extrabold transition ${
@@ -770,11 +758,8 @@ const LogicPuzzleGame: React.FC<{ onFinish: (s: GameSummary) => void }> = ({ onF
     setPicked(i);
     const isOk = i === p.correctIdx;
     if (isOk) {
-      playTone('correct', state.soundEnabled);
       setScore((s) => s + 15);
       setCorrect((c) => c + 1);
-    } else {
-      playTone('wrong', state.soundEnabled);
     }
 
     setTimeout(() => {
@@ -919,7 +904,6 @@ const FastMathGame: React.FC<{ grade: GradeLevel; onFinish: (s: GameSummary) => 
   }, [finished]);
 
   const pick = (val: number) => {
-    playTone(val === task.ans ? 'correct' : 'wrong', state.soundEnabled);
     setAnswered((a) => a + 1);
     if (val === task.ans) {
       setCorrect((c) => c + 1);
@@ -1024,7 +1008,6 @@ const TrueFalseGame: React.FC<{ onFinish: (s: GameSummary) => void }> = ({ onFin
     if (feedback !== null) return;
     const isOk = val === current.isTrue;
     setFeedback(isOk);
-    playTone(isOk ? 'correct' : 'wrong', state.soundEnabled);
     if (isOk) {
       setCorrect((c) => c + 1);
       setScore((s) => s + 10);

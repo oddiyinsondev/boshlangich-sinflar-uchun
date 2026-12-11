@@ -7,7 +7,6 @@ export const DEFAULT_APP_STATE: AppState = {
   activeStudentName: '',
   activeStudentAvatar: '🦁',
   activeStudentGrade: 2,
-  soundEnabled: true,
   results: [],
   telegramLogs: [],
 };
