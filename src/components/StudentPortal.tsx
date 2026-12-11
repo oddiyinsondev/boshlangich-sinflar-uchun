@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   ClipboardList,
   Gamepad2,
+  Languages,
   Play,
   Sparkles,
   Trophy,
@@ -13,11 +14,12 @@ import { useApp } from '../context/AppContext';
 import { t } from '../i18n/translations';
 import { playTone, speakText } from '../services/sound';
 import { GradeLevel, Quiz } from '../types';
+import { AlphabetExplorer } from './AlphabetExplorer';
 import { GamesHub } from './GamesHub';
 import { QuizPlayer } from './QuizPlayer';
 import { StudentNameGate } from './StudentNameGate';
 
-type StudentSection = 'home' | 'quizzes' | 'games' | 'achievements';
+type StudentSection = 'home' | 'alphabet' | 'quizzes' | 'games' | 'achievements';
 
 export const StudentPortal: React.FC = () => {
   const { state, subjects, lessons, quizzes, setStudentIdentity } = useApp();
@@ -104,6 +106,7 @@ export const StudentPortal: React.FC = () => {
         {(
           [
             { id: 'home', label: lang === 'ru' ? 'Главная' : 'Asosiy', icon: Sparkles },
+            { id: 'alphabet', label: lang === 'ru' ? 'Алфавит' : 'Alifbo', icon: Languages },
             { id: 'quizzes', label: dict.nav.startQuiz, icon: ClipboardList },
             { id: 'games', label: dict.nav.playGames, icon: Gamepad2 },
             { id: 'achievements', label: dict.nav.myAchievements, icon: Trophy },
@@ -131,14 +134,15 @@ export const StudentPortal: React.FC = () => {
         })}
       </div>
 
-      {/* Mobile Sticky Bottom App Navigation (4 clean items) */}
-      <nav className="sm:hidden fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-slate-200 bg-white/95 px-1 py-1.5 backdrop-blur-md shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
+      {/* Mobile Sticky Bottom App Navigation (5 clean items) */}
+      <nav className="sm:hidden fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-slate-200 bg-white/95 px-1 py-1.5 backdrop-blur-md shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
         {(
           [
             { id: 'home', label: lang === 'ru' ? 'Главная' : 'Asosiy', icon: Sparkles },
+            { id: 'alphabet', label: lang === 'ru' ? 'Алфавит' : 'Alifbo', icon: Languages },
             { id: 'quizzes', label: lang === 'ru' ? 'Тесты' : 'Testlar', icon: ClipboardList },
             { id: 'games', label: lang === 'ru' ? 'Игры' : 'O‘yinlar', icon: Gamepad2 },
-            { id: 'achievements', label: lang === 'ru' ? 'Награды' : 'Yutuqlar', icon: Trophy },
+            { id: 'achievements', label: lang === 'ru' ? 'Награды' : 'Yutuq', icon: Trophy },
           ] as const
         ).map((tab) => {
           const Icon = tab.icon;
@@ -155,19 +159,42 @@ export const StudentPortal: React.FC = () => {
               }`}
             >
               <Icon className={`h-5 w-5 ${active ? 'scale-110 text-indigo-600' : ''}`} />
-              <span className="truncate max-w-full px-1">{tab.label}</span>
+              <span className="truncate max-w-full px-0.5">{tab.label}</span>
             </button>
           );
         })}
       </nav>
+
+      {/* ALPHABET */}
+      {section === 'alphabet' && <AlphabetExplorer />}
 
       {/* HOME */}
       {section === 'home' && (
         <div className="space-y-6">
           {!state.activeStudentName && <StudentNameGate compact onComplete={() => {}} />}
 
-          {/* Main 2 Big Action Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Main 3 Big Action Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <button
+              onClick={() => {
+                playTone('click', state.soundEnabled);
+                setSection('alphabet');
+              }}
+              className="group rounded-3xl border-b-4 border-indigo-800 bg-gradient-to-br from-indigo-500 to-purple-600 p-6 text-left text-white shadow-lg hover:-translate-y-0.5 active:translate-y-0.5 transition cursor-pointer"
+            >
+              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 text-3xl">
+                🔤
+              </div>
+              <h3 className="font-kid text-2xl font-bold">
+                {lang === 'ru' ? 'Алфавит' : 'Alifbo o‘rganish'}
+              </h3>
+              <p className="mt-1 text-sm text-indigo-100">
+                {lang === 'ru'
+                  ? 'Буквы, прописи, произношение и слова с картинками!'
+                  : '29 ta harf, bosma-yozma ko‘rinishi, so‘zlar va ovozli o‘qish!'}
+              </p>
+            </button>
+
             <button
               onClick={() => {
                 playTone('click', state.soundEnabled);

@@ -9,6 +9,10 @@
   .font-kid {
     font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
+
+  .font-cursive {
+    font-family: 'Marck Script', cursive;
+  }
 }
 
 @keyframes floatSlow {
